@@ -189,16 +189,45 @@ agent in the code repo.
    OpenSpec ignores this line, with a warning, if the code repo's
    `openspec/` also contains `specs/` or `changes/`. Move those here first.
 
-4. Start the agent with this repo added. With Claude Code:
+4. Start the agent with this repo added. With Claude Code, use one of
+   these.
+
+   **From a terminal:**
 
    ```
    cd code-dot-org
    CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir ../specs
    ```
 
-   This loads the OpenSpec skills and this repo's `AGENTS.md`, which lists
-   what must not be written to this public repo. `AGENTS.md` loads only
-   because the environment variable is set and `CLAUDE.md` here imports it.
+   `AGENTS.md` loads only because the environment variable is set and
+   `CLAUDE.md` here imports it.
+
+   **From VS Code:** the extension has no command line, so two local files
+   in the code repo do the same job. Import this repo's `AGENTS.md` from
+   `CLAUDE.local.md`:
+
+   ```
+   cd code-dot-org
+   echo "@../specs/AGENTS.md" >> CLAUDE.local.md
+   ```
+
+   Then add this repo as a directory in `.claude/settings.local.json`. If
+   the file already has an `additionalDirectories` list, add `"../specs"`
+   to it:
+
+   ```json
+   {
+     "permissions": {
+       "additionalDirectories": ["../specs"]
+     }
+   }
+   ```
+
+   Both files are for your checkout only; `code-dot-org` already ignores
+   them.
+
+   Either way, the session loads the OpenSpec skills and this repo's
+   `AGENTS.md`, which lists what must not be written to this public repo.
 
 To check the setup, run `openspec list --specs` in the code repo. It prints
 `Using OpenSpec root: specs` when it has resolved the store.
